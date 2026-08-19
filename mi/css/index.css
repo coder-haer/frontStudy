@@ -1,0 +1,49 @@
+/* ============================================================
+   reset.css — 浏览器默认样式重置
+   作用：不同浏览器对标签的默认 margin / padding / 字体不一致，
+        统一清零，避免布局出现"莫名其妙的偏移"。
+   教学点：生产环境常用更精准的选择器；这里用 * 为了直观好懂。
+   ============================================================ */
+
+/* 1. 所有元素统一盒模型为 border-box：
+       width 同时包含 content + padding + border，
+       否则设置 padding 会让盒子"悄悄变宽"，这是初学者最常踩的坑。 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. 清零所有元素的默认外边距和内边距 */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. 图片默认是 inline，底部会有几像素空隙；
+      改为 block 并限制最大宽度，防止溢出容器。 */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* 4. 去掉列表默认的圆点 / 序号 */
+ul,
+ol {
+  list-style: none;
+}
+
+/* 5. 去掉链接默认下划线和蓝色，颜色由业务样式控制 */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 6. 统一基础字体（中文优先系统无衬线字体）与基础行高 */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Microsoft YaHei", Arial, sans-serif;
+  color: #333;
+  background: #fff;
+  line-height: 1.5;
+}
