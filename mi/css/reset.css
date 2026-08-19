@@ -285,3 +285,10 @@
 .bottom2 li div{
     margin-bottom: 10px;
 }
+
+.foot{
+  text-align: center;
+  font-size: 12px;
+  color: rgb(117, 117, 117);
+  margin: 20px 0;
+}
